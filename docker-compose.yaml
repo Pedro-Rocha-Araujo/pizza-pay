@@ -1,0 +1,20 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: pizzapay-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pizzapay123
+      POSTGRES_DB: pizzapay
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - pizzapay_data:/var/lib/postgresql/data
+
+volumes:
+  pizzapay_data:

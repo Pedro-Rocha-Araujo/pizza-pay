@@ -6,3 +6,78 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  APPROVED
+  FAILED
+}
+
+model User {
+  id           String  @id @default(uuid()) @db.Uuid
+  name         String
+  email        String  @unique
+  passwordHash String
+  orders       Order[]
+
+  @@map("users")
+}
+
+model Product {
+  id         String      @id @default(uuid()) @db.Uuid
+  name       String
+  price      Int
+  disabled   Boolean     @default(false)
+  orderItems OrderItem[]
+
+  @@map("products")
+}
+
+model Order {
+  id       String      @id @default(uuid()) @db.Uuid
+  status   OrderStatus @default(PENDING)
+  total    Int
+  userId   String      @db.Uuid
+  user     User        @relation(fields: [userId], references: [id])
+  items    OrderItem[]
+  payments Payment[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id          String @id @default(uuid()) @db.Uuid
+  quantity    Int
+  unitPrice   Int
+  productName String
+  orderId     String @db.Uuid
+  productId   String @db.Uuid
+
+  order   Order   @relation(fields: [orderId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+
+  @@map("order_items")
+}
+
+model Payment {
+  id         String        @id @default(uuid()) @db.Uuid
+  amount     Int
+  status     PaymentStatus @default(PENDING)
+  externalId String?       @unique
+  pixCode    String?       @db.Text
+  orderId    String        @db.Uuid
+  order      Order         @relation(fields: [orderId], references: [id])
+
+  @@map("payments")
+}
