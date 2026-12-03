@@ -2,6 +2,6 @@ import { Router } from "express"
 
 const paymentRouter = Router()
 
-paymentRouter.get("/");
+//paymentRouter.get("/");
 
 export default paymentRouter
