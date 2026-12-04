@@ -4,9 +4,15 @@ import validateSchema from "../middlewares/validateSchema.js"
 import { createOrderSchema } from "../schemas/orderSchema.js"
 
 import CreateOrderController from "../controllers/order/CreateOrderController.js"
+import ListOrderController from "../controllers/order/ListOrderController.js"
 
 const orderRouter = Router()
 
+orderRouter.get(
+  "/",
+  validateAuth,
+  new ListOrderController().handle
+)
 orderRouter.post(
   "/",
   validateAuth,
