@@ -16,7 +16,7 @@ app.use(express.json())
 app.use(cors())
 
 app.use("/orders", orderRouter)
-app.use("/payments", paymentRouter)
+//app.use("/payments", paymentRouter)
 app.use("/products", productRouter)
 app.use("/users", userRouter)
 

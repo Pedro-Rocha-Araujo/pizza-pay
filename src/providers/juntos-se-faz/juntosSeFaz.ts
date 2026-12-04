@@ -15,3 +15,10 @@ export const juntosSeFazApi = axios.create({
   timeout: 10000, 
 })
 
+export async function getPix(externalId: string, reference: string) {
+  const { data } = await juntosSeFazApi.get(`/pix/${externalId}`, {
+    params: { reference },
+  })
+
+  return data
+}
