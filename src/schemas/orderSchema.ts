@@ -4,9 +4,9 @@ export const createOrderSchema = z.object({
   body: z.object({
     items: z.array(
       z.object({
-        productId: z.string().uuid("ID do produto inválido"),
+        product_id: z.string().uuid("ID do produto inválido"),
         quantity: z.number().int().positive("Quantidade inválida"),
       })
     ).min(1, "Adicione pelo menos um item ao pedido"),
   }),
-});
+})
