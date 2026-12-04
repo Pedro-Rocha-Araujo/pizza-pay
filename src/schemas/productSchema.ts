@@ -7,6 +7,12 @@ export const createProductSchema = z.object({
   }),
 })
 
+export const productIdSchema = z.object({
+  params: z.object({
+    product_id: z.string().uuid("ID do produto inválido"),
+  }),
+});
+
 export const updateProductSchema = z.object({
   params: z.object({
     id: z.string().uuid("ID inválido"),
