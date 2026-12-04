@@ -1,7 +1,18 @@
 import { Request, Response } from "express"
+import CreateUserService from "../../services/user/CreateUserService.js"
 
 export default class CreateUserController {
-  handle(request: Request, response: Response) {
+  async handle(request: Request, response: Response) {
     const { name, email, password } = request.body
+
+    const createUserService = new CreateUserService();
+
+    const user = await createUserService.execute({
+      name,
+      email,
+      password,
+    });
+
+    return response.status(201).json(user);
   }
 }
